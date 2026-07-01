@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "note": "Template only. Create fresh jobs in the target Hermes profile rather than copying IDs or runtime state.",
+  "jobs": [
+    {
+      "name": "HermesChief: daily task prep",
+      "schedule": "0 6 * * *",
+      "deliver": "local",
+      "skills": [
+        "hermes-chief-daily-task-prep",
+        "hermes-chief-daily-task-manager",
+        "google-workspace"
+      ],
+      "enabled_toolsets": [
+        "file",
+        "terminal",
+        "skills"
+      ],
+      "prompt": "Prepare the principal's HermesChief task list for today. Load and follow `hermes-chief-daily-task-prep`. Use `~/.hermes/workspace/chief-of-staff/`. Do not send external messages or modify Google Workspace objects. If nothing meaningful changed, output TASK_PREP_OK."
+    },
+    {
+      "name": "HermesChief: morning briefing",
+      "schedule": "30 7 * * 1-5",
+      "deliver": "{{PRIMARY_DELIVERY_TARGETS}}",
+      "skills": [
+        "hermes-chief-executive-assistant",
+        "hermes-chief-daily-task-manager",
+        "google-workspace"
+      ],
+      "enabled_toolsets": [
+        "file",
+        "terminal",
+        "skills",
+        "session_search"
+      ],
+      "prompt": "Prepare the principal's morning HermesChief briefing. Read the chief-of-staff workspace, check Google Workspace read-only sources if authenticated/configured, and return a concise briefing with priorities, email/calendar items, follow-ups, opportunities, projects, content ideas, and recommended focus. Do not perform external writes."
+    },
+    {
+      "name": "HermesChief: read-only EA sweep",
+      "schedule": "0 11,15 * * 1-5",
+      "deliver": "local",
+      "skills": [
+        "hermes-chief-executive-assistant",
+        "hermes-chief-daily-task-manager",
+        "google-workspace"
+      ],
+      "enabled_toolsets": [
+        "file",
+        "terminal",
+        "skills"
+      ],
+      "prompt": "Run a conservative read-only EA sweep. Surface only P0/P1 issues, strong opportunities, or approval-needed drafts; otherwise output EA_SWEEP_OK. Do not send emails, archive/label messages, create/update/delete calendar events, or modify Docs/Sheets/Drive."
+    },
+    {
+      "name": "HermesChief: opportunity sweep",
+      "schedule": "0 10 * * 1,3,5",
+      "deliver": "local",
+      "skills": [
+        "hermes-chief-business-development",
+        "hermes-chief-daily-task-manager",
+        "google-workspace"
+      ],
+      "enabled_toolsets": [
+        "file",
+        "terminal",
+        "skills",
+        "web"
+      ],
+      "prompt": "Run a conservative opportunity sweep. Look for consulting leads, users, sponsorships, partnerships, project feedback, or content/distribution opportunities from configured/readable sources. Draft and recommend only; do not send outreach or modify external trackers. If no high-signal opportunity exists, output OPPORTUNITY_SWEEP_OK."
+    }
+  ]
+}
